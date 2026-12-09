@@ -250,12 +250,12 @@
     </div>
 
     <div class="card">
-      <div class="status st-work">Debug · r4 · root fix awaiting phone test</div>
+      <div class="status st-ok">Debug · r4 · root phone-tested ✓</div>
       <h3>Phoenix 4.14 — Stage 1+2 root stack</h3>
       <div class="device">Linux 4.14.357 · camellia / MT6833 · 9 Dec 2026</div>
-      <p>The full stack on the phoenix base: SUSFS v2.3.0 plus the FinaSU root variant (KSU 33174) with the 4.14 compat fixes. Phone test r2: booted, SUSFS live, LSPosed/modules working — but the manager showed Unsupported (the SUSFS patch lacked the setresuid call site that hands the manager its driver fd). r3 registered the hook through the dispatcher, but the bridge passes arguments the SUSFS branch misreads (new_uid=0 for every app), so the manager stayed starved. r4 does it the upstream SUSFS way: an inline setresuid call in kernel/sys.c, plus deterministic crowning and a zygote_next timing fix. BPF daemons keep the 5.10.239 uname for Android 17; the SUSFS uname rule covers everything else.</p>
+      <p>The full stack on the phoenix base: SUSFS v2.3.0 plus the FinaSU root variant (KSU 33174) with the 4.14 compat fixes. Phone-tested on CherishOS 5.3: manager Working, root grants and modules live, Zygisk Next and LSPosed running, SELinux Enforcing. The root fix took three builds to land — r2's SUSFS patch lacked the setresuid call site that hands the manager its driver fd, r3's dispatcher hook passed arguments the SUSFS branch misreads, and r4's inline call in kernel/sys.c (the upstream SUSFS way) fixed it. BPF daemons keep the 5.10.239 uname for Android 17; the SUSFS uname rule covers everything else.</p>
       <div class="links"><a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases/tag/phoenix-debug-20261209-e56b3304-r4" aria-label="Download Phoenix Stage 1+2 r4 debug build, released 9 December 2026">Download debug build r4</a> <a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases" aria-label="All Phoenix debug builds on GitHub">All debug builds</a></div>
-      <p class="support">SHA-256 <code>53465d72…5324</code> · Supersedes r3 (<code>e4f70e95…5ae3</code>) and r2 (<code>359b1e0e…339d</code>, working fallback). Test pending: manager Working, root grants, module install, Android 17 BPF gate.</p>
+      <p class="support">SHA-256 <code>53465d72…5324</code> · Root pass 9 Dec 2026. Still debug until the regression sweep, SUSFS live checks and the Android 17 BPF gate land.</p>
     </div>
 
   </div>
