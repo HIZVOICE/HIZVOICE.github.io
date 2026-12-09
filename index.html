@@ -112,6 +112,7 @@
     <span class="brand">HIZVOICE</span>
     <a href="#story">Kernels</a>
     <a href="#projects">Projects</a>
+    <a href="#debug">Debug builds</a>
     <a href="#rules">House rules</a>
     <span class="sp"></span>
     <a href="https://github.com/HIZVOICE">GitHub</a>
@@ -232,6 +233,24 @@
 
   </div>
   <p class="support">Flashing changes your phone. Back up first, follow the instructions in the repo for your exact build, and report problems with logs on GitHub. Found a problem with this site? <a href="https://github.com/HIZVOICE/HIZVOICE.github.io/issues" aria-label="Report a problem with this website on GitHub">Report it on GitHub</a>.</p>
+</section>
+
+<section id="debug">
+  <h2>Debug builds</h2>
+  <p class="sub">Every kernel build is hosted here as a debug build, with everything that changed. Debug means built and verified in CI — not yet proven on the phone.</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="status st-work">Debug · not phone-tested yet</div>
+      <h3>Phoenix 4.14 — Stage 0</h3>
+      <div class="device">Linux 4.14.357 · camellia / MT6833 · 9 Dec 2026</div>
+      <p>The phoenix Android 17 base on its own: BPF-5.10 backport, 5.10.239 uname gate for bpfloader/netd, eBPF defconfig — plus two base fixes (FTS8722 Tianma panel file restored, LWTUNNEL_BPF enabled). No root layer; this build proves the base before Voice-A layers go on.</p>
+      <div class="links"><a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases/tag/phoenix-debug-20261209-295d5a86" aria-label="Download Phoenix Stage 0 debug build, released 9 December 2026">Download debug build</a> <a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases" aria-label="All Phoenix debug builds on GitHub">All debug builds</a></div>
+      <p class="support">SHA-256 <code>02d0af7c…e566</code> · Stage 1+2 (SUSFS + FinaSU root stack) debug build is in CI now and will appear here when published.</p>
+    </div>
+
+  </div>
+  <p class="support">Debug builds are for testing, not daily driving. Back up your boot image first, verify the SHA-256 on the release page, and report results with logs — a debug build graduates only when the phone says so.</p>
 </section>
 
 <section id="rules">
