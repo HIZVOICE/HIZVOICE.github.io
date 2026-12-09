@@ -250,7 +250,7 @@
     </div>
 
     <div class="card">
-      <div class="status st-ok">Debug · r4 · root phone-tested ✓</div>
+      <div class="status st-live">Debug · r4 · root phone-tested ✓</div>
       <h3>Phoenix 4.14 — Stage 1+2 root stack</h3>
       <div class="device">Linux 4.14.357 · camellia / MT6833 · 9 Dec 2026</div>
       <p>The full stack on the phoenix base: SUSFS v2.3.0 plus the FinaSU root variant (KSU 33174) with the 4.14 compat fixes. Phone-tested on CherishOS 5.3: manager Working, root grants and modules live, Zygisk Next and LSPosed running, SELinux Enforcing. The root fix took three builds to land — r2's SUSFS patch lacked the setresuid call site that hands the manager its driver fd, r3's dispatcher hook passed arguments the SUSFS branch misreads, and r4's inline call in kernel/sys.c (the upstream SUSFS way) fixed it. BPF daemons keep the 5.10.239 uname for Android 17; the SUSFS uname rule covers everything else.</p>
