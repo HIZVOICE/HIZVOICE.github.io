@@ -4,11 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HIZVOICE — Camellia Kernels, Recoveries &amp; Tools</title>
-<meta name="description" content="Custom kernels, recoveries and tools for the Redmi Note 10 5G (camellia, MediaTek MT6833) — built by hisvoice and tested on a real device.">
+<meta name="description" content="Custom kernels, recoveries and tools for the Redmi Note 10 5G (camellia, MediaTek MT6833) — built by HIZVOICE and tested on a real device.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfd">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101012">
+<link rel="canonical" href="https://hizvoice.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='%23fbfbfd' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HIZVOICE">
+<meta property="og:title" content="HIZVOICE — Camellia Kernels, Recoveries &amp; Tools">
+<meta property="og:description" content="Custom kernels, recoveries and tools for the Redmi Note 10 5G (camellia, MediaTek MT6833) — built by HIZVOICE and tested on a real device.">
+<meta property="og:url" content="https://hizvoice.github.io/">
+<meta property="og:image" content="https://hizvoice.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HIZVOICE — Camellia kernels, recoveries and tools for the Redmi Note 10 5G">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HIZVOICE — Camellia Kernels, Recoveries &amp; Tools">
+<meta name="twitter:description" content="Custom kernels, recoveries and tools for the Redmi Note 10 5G (camellia, MediaTek MT6833) — built by HIZVOICE and tested on a real device.">
+<meta name="twitter:image" content="https://hizvoice.github.io/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"HIZVOICE","url":"https://hizvoice.github.io/","description":"Custom kernels, recoveries and tools for the Redmi Note 10 5G (camellia, MediaTek MT6833).","author":{"@type":"Person","name":"HIZVOICE","url":"https://github.com/HIZVOICE"}}
+</script>
 <style>
   :root{
-    --bg:#fbfbfd; --tile:#f5f5f7; --text:#1d1d1f; --muted:#86868b;
-    --link:#0066cc; --line:#d2d2d7; --green:#008a2e; --amber:#b25000;
+    --bg:#fbfbfd; --tile:#f5f5f7; --text:#1d1d1f; --muted:#6e6e73; --text2:#333336; --text3:#515154; --card:#ffffff; color-scheme:light dark;
+    --link:#0066cc; --line:#d2d2d7; --green:#007a28; --amber:#b25000;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
@@ -16,45 +36,45 @@
   a{color:var(--link); text-decoration:none;}
   a:hover{text-decoration:underline;}
   a.more::after{content:" ›"; }
-  nav{position:sticky; top:0; z-index:10; background:rgba(251,251,253,.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(0,0,0,.06);}
+  header{position:sticky; top:0; z-index:10; background:rgba(251,251,253,.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(0,0,0,.06);}
   .nav-in{max-width:980px; margin:0 auto; padding:0 20px; height:48px; display:flex; align-items:center; gap:26px; font-size:13px;}
   .nav-in .brand{font-weight:700; letter-spacing:2.5px; color:var(--text); font-size:13px;}
-  .nav-in a{color:#333336;}
+  .nav-in a{color:var(--text2);}
   .nav-in .sp{flex:1;}
   .hero{max-width:980px; margin:0 auto; padding:84px 20px 30px; text-align:center;}
   .hero .over{font-size:19px; color:var(--amber); font-weight:600; margin-bottom:10px;}
   h1{font-size:58px; line-height:1.06; letter-spacing:-0.022em; font-weight:700;}
   h1 .gray{color:var(--muted);}
-  .hero .sub{font-size:21px; color:#515154; max-width:660px; margin:20px auto 0; line-height:1.42;}
+  .hero .sub{font-size:21px; color:var(--text3); max-width:660px; margin:20px auto 0; line-height:1.42;}
   .hero .cta{margin-top:22px; font-size:18px; display:flex; gap:28px; justify-content:center; flex-wrap:wrap;}
   .badges{margin:30px 0 0; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;}
-  .badge{border:1px solid var(--line); border-radius:999px; padding:5px 14px; font-size:13px; color:#515154; background:#fff;}
+  .badge{border:1px solid var(--line); border-radius:999px; padding:5px 14px; font-size:13px; color:var(--text3); background:var(--card);}
   section{max-width:980px; margin:0 auto; padding:56px 20px 8px;}
   section h2{font-size:40px; letter-spacing:-0.02em; text-align:center; line-height:1.1;}
   section .sub{text-align:center; color:var(--muted); font-size:18px; margin:10px auto 30px; max-width:620px;}
   .story{background:var(--tile); border-radius:20px; padding:36px 38px;}
-  .story p{font-size:17px; color:#333336; margin-bottom:14px;}
+  .story p{font-size:17px; color:var(--text2); margin-bottom:14px;}
   .story p:last-child{margin-bottom:0;}
-  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr)); gap:14px;}
   .card{background:var(--tile); border-radius:20px; padding:28px; display:flex; flex-direction:column;}
-  .card.white{background:#fff; border:1px solid #e8e8ec;}
+  .card.white{background:var(--card); border:1px solid #e8e8ec;}
   .status{font-size:12px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; margin-bottom:12px;}
   .st-live{color:var(--green);}
   .st-work{color:var(--amber);}
   .st-src{color:var(--link);}
   .card h3{font-size:22px; letter-spacing:-0.01em; margin-bottom:2px;}
   .card .device{color:var(--muted); font-size:14px; margin-bottom:10px;}
-  .card p{color:#333336; font-size:15px; flex:1;}
+  .card p{color:var(--text2); font-size:15px; flex:1;}
   .card .links{margin-top:16px; font-size:15px; display:flex; gap:20px; flex-wrap:wrap;}
   .card .soon{color:var(--muted); font-size:14px;}
   .rules{background:var(--tile); border-radius:20px; padding:36px 38px;}
   .rules ul{list-style:none;}
-  .rules li{font-size:17px; color:#333336; padding:13px 0; border-bottom:1px solid var(--line);}
+  .rules li{font-size:17px; color:var(--text2); padding:13px 0; border-bottom:1px solid var(--line);}
   .rules li:last-child{border-bottom:none; padding-bottom:2px;}
   .rules li:first-child{padding-top:2px;}
   footer{max-width:980px; margin:64px auto 0; padding:22px 20px 42px; border-top:1px solid var(--line); color:var(--muted); font-size:13px;}
   footer .row{display:flex; gap:16px; flex-wrap:wrap; justify-content:space-between;}
-  footer a{color:#515154;}
+  footer a{color:var(--text3);}
   @media (max-width:640px){
     h1{font-size:38px;}
     .hero{padding-top:56px;}
@@ -63,11 +83,31 @@
     .story,.rules{padding:26px 22px;}
     .nav-in{gap:16px;}
   }
+  html{scroll-padding-top:64px;}
+  section{scroll-margin-top:64px;}
+  .skip{position:absolute; left:16px; top:-60px; z-index:20; background:var(--text); color:var(--bg); padding:10px 16px; border-radius:10px;}
+  .skip:focus{top:10px;}
+  a:focus-visible{outline:3px solid var(--link); outline-offset:3px; border-radius:4px;}
+  .nav-in a{padding:14px 4px;}
+  .hero .cta a{padding:10px 2px;}
+  .card .links a{padding:10px 2px; font-weight:500;}
+  footer a{padding:8px 2px;}
+  .support{max-width:760px; margin:34px auto 0; text-align:center; color:var(--text2); font-size:15px;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#101012; --tile:#1c1c1e; --text:#f5f5f7; --muted:#a1a1a6; --text2:#e8e8ed; --text3:#c7c7cc; --card:#1c1c1e; --link:#2997ff; --line:#424245; --green:#30d158; --amber:#ff9f0a;}
+    header{background:rgba(16,16,18,.82); border-bottom:1px solid rgba(255,255,255,.08);}
+    .card.white{border-color:#2c2c2e;}
+  }
 </style>
 </head>
 <body>
 
-<nav>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<nav aria-label="Primary">
   <div class="nav-in">
     <span class="brand">HIZVOICE</span>
     <a href="#story">Kernels</a>
@@ -77,11 +117,13 @@
     <a href="https://github.com/HIZVOICE">GitHub</a>
   </div>
 </nav>
+</header>
 
+<main id="main">
 <div class="hero">
   <div class="over">Redmi Note 10 5G · camellia</div>
   <h1>Camellia, pushed further<br><span class="gray">than the factory ever took it.</span></h1>
-  <p class="sub">Custom kernels, recoveries and tools for the Redmi Note 10 5G — built by hisvoice, and proven the only way that counts: on the device itself.</p>
+  <p class="sub">Custom kernels, recoveries and tools for the Redmi Note 10 5G — built by HIZVOICE, and proven the only way that counts: on the device itself.</p>
   <div class="cta">
     <a class="more" href="#projects">See the projects</a>
     <a class="more" href="https://github.com/HIZVOICE">GitHub</a>
@@ -109,11 +151,11 @@
   <div class="grid">
 
     <div class="card">
-      <div class="status st-live">Phone-tested</div>
+      <div class="status st-work">In testing</div>
       <h3>Voice Kernel 6.6</h3>
       <div class="device">Linux 6.6.30 · camellia / MT6833</div>
       <p>The flagship line. Linux 6.6.30 on a phone that shipped with 4.14 — Stages 1–10 all booted and tested on HyperOS. FinaSU + SUSFS, NoMount, Baseband Guard, Re-Kernel, Droidspaces, Reflex governor, BBR, WireGuard, zram multi-compression.</p>
-      <div class="links"><a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833">GitHub repo</a></div>
+      <div class="links"><a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833" aria-label="Voice Kernel 6.6 source on GitHub">GitHub repo</a> <a class="more" href="https://github.com/HIZVOICE/FinaSU" aria-label="FinaSU root solution on GitHub">FinaSU</a> <span class="soon">Public source is the upstream 6.6 base — stage builds and a first release are in preparation</span></div>
     </div>
 
     <div class="card">
@@ -121,7 +163,7 @@
       <h3>Voice Kernel 4.14</h3>
       <div class="device">Linux 4.14 · camellia / MT6833</div>
       <p>Where it all started. Performance packs on the stock-generation kernel — radio drivers, JEITA charging, WireGuard, BBR, zram — in Voice-A (AOSP) and Voice-H (HyperOS/MIUI) flavours.</p>
-      <div class="links"><a class="more" href="https://github.com/HIZVOICE/voice-kernel-camellia">GitHub repo</a> <a class="more" href="https://github.com/HIZVOICE/Voice-A">Voice-A</a></div>
+      <div class="links"><a class="more" href="https://github.com/HIZVOICE/Voice-A/releases/tag/voice-a-v3" aria-label="Download Voice-A version 3 with SukiSU-Ultra, released 9 November 2026">Download Voice-A v3</a> <a class="more" href="https://github.com/HIZVOICE/voice-kernel-camellia" aria-label="Voice Kernel 4.14 source on GitHub">GitHub repo</a> <a class="more" href="https://github.com/HIZVOICE/Voice-A" aria-label="Voice-A kernel source on GitHub">Voice-A</a></div>
     </div>
 
     <div class="card">
@@ -137,7 +179,7 @@
       <h3>TWRP for Camellia</h3>
       <div class="device">Recovery · camellia</div>
       <p>Team Win Recovery Project device tree and builds for the Redmi Note 10 5G — the recovery this whole workshop flashes from.</p>
-      <div class="links"><a class="more" href="https://github.com/HIZVOICE/twrp-android-device-xiaomi-camellia">GitHub repo</a></div>
+      <div class="links"><a class="more" href="https://github.com/HIZVOICE/twrp-android-device-xiaomi-camellia/releases/tag/build-43086995445" aria-label="Download the latest TWRP build for camellia, released 11 November 2026">Download latest build</a> <a class="more" href="https://github.com/HIZVOICE/twrp-android-device-xiaomi-camellia" aria-label="TWRP for camellia source on GitHub">GitHub repo</a></div>
     </div>
 
     <div class="card white">
@@ -145,7 +187,7 @@
       <h3>OrangeFox for Camellia</h3>
       <div class="device">Recovery · camellia</div>
       <p>OrangeFox Recovery device tree for camellia, with FBE decryption work — PIN decrypt and touch verified on the device.</p>
-      <div class="links"><a class="more" href="https://github.com/HIZVOICE/fox-twrp-device-camellia">GitHub repo</a></div>
+      <div class="links"><a class="more" href="https://github.com/HIZVOICE/fox-twrp-device-camellia/releases/tag/OFOX-camellia-20261108_1614" aria-label="Download the latest OrangeFox build for camellia, released 8 November 2026">Download latest build</a> <a class="more" href="https://github.com/HIZVOICE/fox-twrp-device-camellia" aria-label="OrangeFox for camellia source on GitHub">GitHub repo</a></div>
     </div>
 
     <div class="card white">
@@ -153,7 +195,7 @@
       <h3>AERA Recovery</h3>
       <div class="device">Recovery · camellia</div>
       <p>An independent recovery built on LVGL — not a TWRP fork. An experiment in writing a recovery from a blank page instead of inheriting one.</p>
-      <div class="links"><a class="more" href="https://github.com/HIZVOICE/android_device_xiaomi_camellia-AERA">GitHub repo</a></div>
+      <div class="links"><a class="more" href="https://github.com/HIZVOICE/android_device_xiaomi_camellia-AERA" aria-label="AERA Recovery source on GitHub">GitHub repo</a></div>
     </div>
 
     <div class="card">
@@ -177,7 +219,7 @@
       <h3>Root My Pixel</h3>
       <div class="device">Tool · Google Pixel</div>
       <p>The same hands, a different phone — tooling for supported Google Pixel devices.</p>
-      <div class="links"><a class="more" href="https://github.com/HIZVOICE/Root-My-Pixel">GitHub repo</a></div>
+      <div class="links"><a class="more" href="https://github.com/HIZVOICE/Root-My-Pixel" aria-label="Root My Pixel source on GitHub">GitHub repo</a></div>
     </div>
 
     <div class="card white">
@@ -185,10 +227,11 @@
       <h3>404 VPN</h3>
       <div class="device">App</div>
       <p>A VPN build by people who like anonymity.</p>
-      <div class="links"><a class="more" href="https://github.com/HIZVOICE/404-VPN-">GitHub repo</a></div>
+      <div class="links"><a class="more" href="https://github.com/HIZVOICE/404-VPN-" aria-label="404 VPN source on GitHub">GitHub repo</a></div>
     </div>
 
   </div>
+  <p class="support">Flashing changes your phone. Back up first, follow the instructions in the repo for your exact build, and report problems with logs on GitHub. Found a problem with this site? <a href="https://github.com/HIZVOICE/HIZVOICE.github.io/issues" aria-label="Report a problem with this website on GitHub">Report it on GitHub</a>.</p>
 </section>
 
 <section id="rules">
@@ -204,10 +247,11 @@
     </ul>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="row">
-    <span>Copyright © 2026 hisvoice. All rights reserved.</span>
+    <span>Copyright © 2026 HIZVOICE. All rights reserved.</span>
     <span><a href="https://github.com/HIZVOICE">github.com/HIZVOICE</a></span>
   </div>
   <p style="margin-top:10px;">Built on a Toshiba laptop, flashed to a Redmi Note 10 5G that has survived all of it.</p>
