@@ -250,12 +250,12 @@
     </div>
 
     <div class="card">
-      <div class="status st-work">Debug · not phone-tested yet</div>
+      <div class="status st-work">Debug · r3 · root fix awaiting phone re-test</div>
       <h3>Phoenix 4.14 — Stage 1+2 root stack</h3>
       <div class="device">Linux 4.14.357 · camellia / MT6833 · 9 Dec 2026</div>
-      <p>The full stack on the phoenix base: SUSFS v2.3.0 (live) plus the FinaSU root variant (KSU 33174) with the 4.14 compat fixes — phoenix LSM hlist layer, SELinux blob offsets, seccomp cache guard. BPF daemons keep the 5.10.239 uname for Android 17; the SUSFS uname rule covers everything else.</p>
-      <div class="links"><a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases/tag/phoenix-debug-20261209-7f7bdb9d-r2" aria-label="Download Phoenix Stage 1+2 debug build, released 9 December 2026">Download debug build</a> <a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases" aria-label="All Phoenix debug builds on GitHub">All debug builds</a></div>
-      <p class="support">SHA-256 <code>359b1e0e…339d</code> · Phone test pending: boot, root grants, SUSFS checks, Android 17 BPF gate.</p>
+      <p>The full stack on the phoenix base: SUSFS v2.3.0 plus the FinaSU root variant (KSU 33174) with the 4.14 compat fixes. Phone test r2: booted, SUSFS live, LSPosed/modules working — but the manager showed Unsupported. Root cause found in the phone's own dmesg: the setresuid hook (nr=147) was compiled out under SUSFS, so the manager never received its driver fd. r3 registers it. BPF daemons keep the 5.10.239 uname for Android 17; the SUSFS uname rule covers everything else.</p>
+      <div class="links"><a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases/tag/phoenix-debug-20261209-929b3a9b-r3" aria-label="Download Phoenix Stage 1+2 r3 debug build, released 9 December 2026">Download debug build r3</a> <a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases" aria-label="All Phoenix debug builds on GitHub">All debug builds</a></div>
+      <p class="support">SHA-256 <code>e4f70e95…5ae3</code> · Supersedes r2 (<code>359b1e0e…339d</code>). Re-test pending: manager Working, root grants, module install, Android 17 BPF gate.</p>
     </div>
 
   </div>
