@@ -246,7 +246,16 @@
       <div class="device">Linux 4.14.357 · camellia / MT6833 · 9 Dec 2026</div>
       <p>The phoenix Android 17 base on its own: BPF-5.10 backport, 5.10.239 uname gate for bpfloader/netd, eBPF defconfig — plus two base fixes (FTS8722 Tianma panel file restored, LWTUNNEL_BPF enabled). No root layer; this build proves the base before Voice-A layers go on.</p>
       <div class="links"><a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases/tag/phoenix-debug-20261209-295d5a86" aria-label="Download Phoenix Stage 0 debug build, released 9 December 2026">Download debug build</a> <a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases" aria-label="All Phoenix debug builds on GitHub">All debug builds</a></div>
-      <p class="support">SHA-256 <code>02d0af7c…e566</code> · Stage 1+2 (SUSFS + FinaSU root stack) debug build is in CI now and will appear here when published.</p>
+      <p class="support">SHA-256 <code>02d0af7c…e566</code> · Also the fallback zip if the Stage 1+2 stack fails to boot.</p>
+    </div>
+
+    <div class="card">
+      <div class="status st-work">Debug · not phone-tested yet</div>
+      <h3>Phoenix 4.14 — Stage 1+2 root stack</h3>
+      <div class="device">Linux 4.14.357 · camellia / MT6833 · 9 Dec 2026</div>
+      <p>The full stack on the phoenix base: SUSFS v2.3.0 (live) plus the FinaSU root variant (KSU 33174) with the 4.14 compat fixes — phoenix LSM hlist layer, SELinux blob offsets, seccomp cache guard. BPF daemons keep the 5.10.239 uname for Android 17; the SUSFS uname rule covers everything else.</p>
+      <div class="links"><a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases/tag/phoenix-debug-20261209-7f7bdb9d-r2" aria-label="Download Phoenix Stage 1+2 debug build, released 9 December 2026">Download debug build</a> <a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases" aria-label="All Phoenix debug builds on GitHub">All debug builds</a></div>
+      <p class="support">SHA-256 <code>359b1e0e…339d</code> · Phone test pending: boot, root grants, SUSFS checks, Android 17 BPF gate.</p>
     </div>
 
   </div>
