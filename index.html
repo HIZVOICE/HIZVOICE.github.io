@@ -322,6 +322,15 @@
     </div>
 
     <div class="card">
+      <div class="status st-work">Debug · not phone-tested yet</div>
+      <h3>Phoenix 4.14 — Stage 9 Re-Kernel</h3>
+      <div class="device">Linux 4.14.357 · camellia / MT6833 · 10 Dec 2026</div>
+      <p>App-retention pack on the Stage 8 ramoops chain (port of the 6.6 Voice Stage 8 Re-Kernel pick): Re-Kernel v11.7 built into the kernel reports binder, signal and network events on frozen apps to a userspace freezer daemon (e.g. NoActive) over generic netlink, so frozen apps unfreeze on demand instead of being LMK-killed. The 6.6 build shipped it as a ramdisk module; phoenix is image-only, so it builds in (=y) with its GKI vendor hooks rewired as direct calls in binder and the signal path, and its async-binder cleanup freeing superseded update transactions queued on frozen apps. ramoops, KSM/WQ, NET, SUSFS, SukiSU and the Stage 5 packs unchanged; panel drivers untouched. CI build + VERIFY gates passed; not phone-tested yet. This zip contains the whole chain (Stage 1 SUSFS + Stage 5 packs + SukiSU + NET + KSM/WQ + ramoops + Re-Kernel) and carries dtb.img as Stage 8 did.</p>
+      <div class="links"><a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases/tag/phoenix-debug-20261210-40f7e58-s9rekernel" aria-label="Download Phoenix Stage 9 Re-Kernel debug build, released 10 December 2026">Download debug build</a> <a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases" aria-label="All Phoenix debug builds on GitHub">All debug builds</a></div>
+      <p class="support">SHA-256 <code>be303ce9…425fe</code> · Fallback: Stage 8 ramoops zip (dts unchanged, so it reverts kernel and dtb together). Phone test pending: Re-Kernel init clean in dmesg, binder regression, app-retention/freeze behaviour vs the Stage 8 baseline with a freezer app, root/ramoops/NET/KSM spot-checks.</p>
+    </div>
+
+    <div class="card">
       <div class="status st-work">Debug archive · legacy builds</div>
       <h3>Drive archive — 6.6, 4.19, stock packs &amp; tools</h3>
       <div class="device">camellia / MT6833 · Nov 2026 builds</div>
