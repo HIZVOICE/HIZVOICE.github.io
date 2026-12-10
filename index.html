@@ -295,6 +295,15 @@
     </div>
 
     <div class="card">
+      <div class="status st-work">Debug · not phone-tested yet</div>
+      <h3>Phoenix 4.14 — Stage 6 NET pack</h3>
+      <div class="device">Linux 4.14.357 · camellia / MT6833 · 10 Dec 2026</div>
+      <p>Networking pack on the Stage 3 SukiSU chain (config-only port of the 6.6 Stage 9+10 picks): BBR as the default TCP congestion control, fq_codel as the default qdisc (fq also built in for BBR pacing), full IPSet (MAX 65534, all 16 set types) and the nftables family (ipv4/ipv6/inet/arp/bridge/netdev + full expression set) — all built-in, with CI proving the built .config resolves DEFAULT_TCP_CONG="bbr" and DEFAULT_NET_SCH="fq_codel". One base fix rode along: nft_socket.c ported to the backported nftables API (the BPF-5.10 backport had left it on the 4.14 API; NFT_SOCKET=y exposed it in CI). SUSFS, SukiSU and the Stage 5 packs unchanged; panel drivers untouched. CI build + VERIFY gates passed; not phone-tested yet. This zip contains the whole chain (Stage 1 SUSFS + Stage 5 packs + SukiSU + NET).</p>
+      <div class="links"><a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases/tag/phoenix-debug-20261210-95d9ad3-s6net" aria-label="Download Phoenix Stage 6 NET pack debug build, released 10 December 2026">Download debug build</a> <a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases" aria-label="All Phoenix debug builds on GitHub">All debug builds</a></div>
+      <p class="support">SHA-256 <code>06adf160…5891e</code> · Fallback: Stage 3 SukiSU variant. Phone test pending: sysctl shows bbr, fq_codel default qdisc, IPSet/nftables smoke, Wi-Fi/data/VPN sanity.</p>
+    </div>
+
+    <div class="card">
       <div class="status st-work">Debug archive · legacy builds</div>
       <h3>Drive archive — 6.6, 4.19, stock packs &amp; tools</h3>
       <div class="device">camellia / MT6833 · Nov 2026 builds</div>
