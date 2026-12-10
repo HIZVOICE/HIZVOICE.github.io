@@ -340,6 +340,15 @@
     </div>
 
     <div class="card">
+      <div class="status st-work">Debug · not phone-tested yet</div>
+      <h3>Phoenix 4.14 — Stage 11 NoMount</h3>
+      <div class="device">Linux 4.14.357 · camellia / MT6833 · 10 Dec 2026</div>
+      <p>NoMount VFS redirection on the Stage 10 Governors chain (port of the 6.6 Voice Stage 7+NoMount build, from the exact source the 6.6 build integrated: ZQZCC/NoMount @ 255d004, v2.3.1): the NoMount driver is built into the kernel (fs/nomount/, CONFIG_NOMOUNT + CONFIG_KEYS), so modules can be injected into system paths without creating any mount — injected files never appear in /proc/mounts. It works by hijacking directory/superblock VFS ops at runtime (rules arrive over the keyring add_key interface); it patches no namei/namespace code, so SUSFS mount/sus_path hiding and SukiSU's per-app umount keep working on real mounts unchanged, and NoMount's per-UID exclusion is an independent layer. Phoenix adaptation: upstream's per-file O3 flag dropped (no O3 on camellia). Userspace half required: flash the NoMount v2.3.1 metamodule zip (maxsteeel/nomount releases) in the SukiSU manager and select NoMount as the mount engine — the driver alone injects nothing. Governors, Re-Kernel, ramoops, KSM/WQ, NET, SUSFS, SukiSU and the Stage 5 packs unchanged; panel drivers untouched. CI build + VERIFY gates passed; not phone-tested yet. This zip contains the whole chain (Stage 1 SUSFS + Stage 5 packs + SukiSU + NET + KSM/WQ + ramoops + Re-Kernel + Governors + NoMount) and carries dtb.img as Stage 8 did (dts unchanged, dtb identical to Stage 10's).</p>
+      <div class="links"><a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases/tag/phoenix-debug-20261210-5a93d17-s11nomount" aria-label="Download Phoenix Stage 11 NoMount debug build, released 10 December 2026">Download debug build</a> <a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases" aria-label="All Phoenix debug builds on GitHub">All debug builds</a></div>
+      <p class="support">SHA-256 <code>b648066e…d54af</code> · Fallback: Stage 10 Governors zip (dts unchanged, so it reverts kernel and dtb together). Phone test pending: driver "Loaded successfully" in dmesg, metamodule shows driver available, module mounts invisible in /proc/mounts, banking-app UID exclusion, SUSFS Pass 3 + governor spot-checks, root regression.</p>
+    </div>
+
+    <div class="card">
       <div class="status st-work">Debug archive · legacy builds</div>
       <h3>Drive archive — 6.6, 4.19, stock packs &amp; tools</h3>
       <div class="device">camellia / MT6833 · Nov 2026 builds</div>
