@@ -446,6 +446,14 @@
       <div class="links"><a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-419/releases/tag/camellia419-stage0-r4-afed46a7" aria-label="Download Camellia 4.19 Stage 0 debug build, released 10 December 2026">Download debug build</a> <a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-419/releases" aria-label="All Camellia 4.19 debug builds on GitHub">All debug builds</a></div>
       <p class="support">SHA-256 <code>4f0e0ce9…52c</code> (r4 boot.img) · flash to boot_a with a backup ready — RAM boot is dead on this LK. Next: Stage 1 K19 display + touch port from phoenix.</p>
     </div>
+    <div class="card">
+      <div class="status st-work">Debug · not phone-tested yet</div>
+      <h3>Camellia 4.19 — Stage 1 display + touch</h3>
+      <div class="device">Linux 4.19.325-perf · camellia / MT6833 · 10 Dec 2026</div>
+      <p>Stage 1 ports the phone-proven phoenix K19 panel driver into the 4.19 tree: the L19 module driver could never bind camellia's panel (DT compatible, cmdline LCM gate, and a touch firmware-compare NULL path all fail), so the K19 driver takes its place — 1080×2400 modes at 60/90/30/50 Hz, K19 init sequence, ESD check table — plus the L19 TPS65132 I2C bias block, thunder's pwm-guard and mode-clock corrections, and DRM blank notifiers so touch and backlight follow panel blank. Touch gains the missing K19 firmware-compare branch, and both nt36672c_tm_01 firmware bins (from camellia stock vendor, hash-gated in CI) ride in the initramfs. DDP IRQ error prints are sampled 1-in-50 so a mis-driven panel can no longer flood the log. Zero DT delta — the stock dtbo already carries every K19 node. Fallback is the Stage 0 r4 image.</p>
+      <div class="links"><a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-419/releases/tag/camellia419-stage1-6543c25d" aria-label="Download Camellia 4.19 Stage 1 debug build, released 10 December 2026">Download debug build</a> <a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-419/releases" aria-label="All Camellia 4.19 debug builds on GitHub">All debug builds</a></div>
+      <p class="support">SHA-256 <code>9d166314…fd35</code> (CI boot.img) · flash to boot_a with a backup ready — RAM boot is dead on this LK. Phone test pending: fbcon first light at 1080×2400, touch coordinates, backlight control, blank/unblank ×3. 60↔90 Hz switching not claimed yet.</p>
+    </div>
 
     <div class="card">
       <div class="status st-work">Debug archive · legacy builds</div>
