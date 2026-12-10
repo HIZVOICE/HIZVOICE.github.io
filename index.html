@@ -313,6 +313,15 @@
     </div>
 
     <div class="card">
+      <div class="status st-work">Debug · not phone-tested yet</div>
+      <h3>Phoenix 4.14 — Stage 8 ramoops</h3>
+      <div class="device">Linux 4.14.357 · camellia / MT6833 · 10 Dec 2026</div>
+      <p>Panic-log insurance on the Stage 7 KSM+WQ chain (port of the 6.6 Voice Stage 1 ramoops pick): a 1MB ramoops reserved-memory buffer at 0x60000000 in mt6833.dts (128K console + 128K pmsg + six 128K dump records, ECC 16), so panic/oops logs and the kernel console survive reboot in /sys/fs/pstore. The PSTORE drivers were already compiled in — they just had no DT node to bind to. This build also fixes DTB delivery: the zip now carries the built mt6833.dtb as dtb.img, which AnyKernel3 installs as the boot image DTB section while LK still merges the stock dtbo overlay (through Stage 7 the dtb never reached the phone; CI now decompiles the packaged dtb.img and gates the ramoops node in it). The Stage 5 fast-charge DT values ride along and agree with the phone-proven driver clamps. KSM/WQ, NET, SUSFS, SukiSU and the Stage 5 packs unchanged; panel drivers untouched. CI build + VERIFY gates passed; not phone-tested yet. This zip contains the whole chain (Stage 1 SUSFS + Stage 5 packs + SukiSU + NET + KSM/WQ + ramoops).</p>
+      <div class="links"><a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases/tag/phoenix-debug-20261210-c0585c1-s8ramoops" aria-label="Download Phoenix Stage 8 ramoops debug build, released 10 December 2026">Download debug build</a> <a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases" aria-label="All Phoenix debug builds on GitHub">All debug builds</a></div>
+      <p class="support">SHA-256 <code>9a3a292c…78cc5</code> · Fallback: back up the boot image before flashing (this build replaces the boot DTB section; the backup is the full revert), Stage 7 zip reverts the kernel only. Phone test pending: display/touch/camera DTB regression checks, /sys/fs/pstore console-ramoops after a reboot, optional deliberate-panic record, charging + root/NET/KSM spot-checks.</p>
+    </div>
+
+    <div class="card">
       <div class="status st-work">Debug archive · legacy builds</div>
       <h3>Drive archive — 6.6, 4.19, stock packs &amp; tools</h3>
       <div class="device">camellia / MT6833 · Nov 2026 builds</div>
