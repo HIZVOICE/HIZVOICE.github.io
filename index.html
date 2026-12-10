@@ -259,30 +259,30 @@
     </div>
 
     <div class="card">
-      <div class="status st-work">Debug · not phone-tested yet</div>
+      <div class="status st-live">Debug · phone-tested ✓</div>
       <h3>Phoenix 4.14 — Stage 5 RAM pack</h3>
       <div class="device">Linux 4.14.357 · camellia / MT6833 · 9 Dec 2026</div>
-      <p>RAM response pack on the r4 root stack: zram default compressor lzo→lz4 (zstd compiled in for A/B), swappiness 100, watermark scale 30, dirty ratios 5/10, vfs_cache_pressure 50, BFQ as default I/O scheduler. Built for app retention and fewer reloads under memory pressure.</p>
+      <p>RAM response pack on the r4 root stack: zram default compressor lzo→lz4 (zstd compiled in for A/B), swappiness 100, watermark scale 30, dirty ratios 5/10, vfs_cache_pressure 50, BFQ as default I/O scheduler. Built for app retention and fewer reloads under memory pressure. Phone-tested 10 Dec 2026 as part of the full Stage 5 chain on CherishOS 5.3 — working as expected.</p>
       <div class="links"><a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases/tag/phoenix-debug-20261209-c45cad18-s5ram" aria-label="Download Phoenix Stage 5 RAM pack debug build, released 9 December 2026">Download debug build</a> <a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases" aria-label="All Phoenix debug builds on GitHub">All debug builds</a></div>
       <p class="support">SHA-256 <code>4761c81f…cea21</code> · Fallback: Stage 1+2 r4.</p>
     </div>
 
     <div class="card">
-      <div class="status st-work">Debug · not phone-tested yet</div>
+      <div class="status st-live">Debug · phone-tested ✓</div>
       <h3>Phoenix 4.14 — Stage 5 Gaming pack</h3>
       <div class="device">Linux 4.14.357 · camellia / MT6833 · 9 Dec 2026</div>
-      <p>Gaming pack on the RAM pack: faster schedutil ramp on the big cores, GED GPU margin raised, FPSGO up-step doubled, thermal trip points +3°C inside hard safety caps (emergency limits untouched). No panel-driver changes.</p>
+      <p>Gaming pack on the RAM pack: faster schedutil ramp on the big cores, GED GPU margin raised, FPSGO up-step doubled, thermal trip points +3°C inside hard safety caps (emergency limits untouched). No panel-driver changes. Phone-tested 10 Dec 2026 as part of the full Stage 5 chain on CherishOS 5.3 — working as expected.</p>
       <div class="links"><a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases/tag/phoenix-debug-20261209-7cf2404f-s5game" aria-label="Download Phoenix Stage 5 Gaming pack debug build, released 9 December 2026">Download debug build</a> <a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases" aria-label="All Phoenix debug builds on GitHub">All debug builds</a></div>
       <p class="support">SHA-256 <code>c5d4d0a4…632e</code> · Fallback: Stage 5 RAM pack.</p>
     </div>
 
     <div class="card">
-      <div class="status st-work">Debug · not phone-tested yet</div>
+      <div class="status st-live">Debug · phone-tested ✓</div>
       <h3>Phoenix 4.14 — Stage 5 Fast-charge pack</h3>
       <div class="device">Linux 4.14.357 · camellia / MT6833 · 9 Dec 2026</div>
-      <p>Fast-charge pack on the Gaming pack: charge current stepped 2.0→2.5A with a ≤45°C battery cap enforced in the driver (JEITA clamps + charger hard cap), graduated QC2 derating, emergency stop and cold derating untouched. Ships with a thermal test checklist — charge 20→80% screen on and off, battery must stay ≤45°C.</p>
+      <p>Fast-charge pack on the Gaming pack: charge current stepped 2.0→2.5A with a ≤45°C battery cap enforced in the driver (JEITA clamps + charger hard cap), graduated QC2 derating, emergency stop and cold derating untouched. Phone-tested 10 Dec 2026 on CherishOS 5.3 — working as expected, thermal behavior passed; fast charge is now phone-proven on this line. This zip contains the whole Stage 5 chain (r4 + RAM + Gaming + Fast-charge).</p>
       <div class="links"><a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases/tag/phoenix-debug-20261209-a9bb2801-s5charge" aria-label="Download Phoenix Stage 5 Fast-charge pack debug build, released 9 December 2026">Download debug build</a> <a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases" aria-label="All Phoenix debug builds on GitHub">All debug builds</a></div>
-      <p class="support">SHA-256 <code>368d4b29…7d35</code> · Fallback: Stage 5 Gaming pack. Fast charge becomes default only after a phone thermal pass.</p>
+      <p class="support">SHA-256 <code>368d4b29…7d35</code> · Fallback: Stage 5 Gaming pack. Phone pass 10 Dec 2026; still debug until the remaining r4 checks land.</p>
     </div>
 
     <div class="card">
