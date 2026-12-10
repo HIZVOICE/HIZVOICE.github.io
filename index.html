@@ -286,6 +286,15 @@
     </div>
 
     <div class="card">
+      <div class="status st-work">Debug · not phone-tested yet</div>
+      <h3>Phoenix 4.14 — Stage 3 SukiSU variant</h3>
+      <div class="device">Linux 4.14.357 · camellia / MT6833 · 10 Dec 2026</div>
+      <p>Root driver swap on the phone-proven Stage 5 chain: FinaSU out, SukiSU-Ultra v4.3.0-r2 (KSU 41150) in, mirroring Voice-A v3 — SUSFS v2.3.0, the RAM/Gaming/fast-charge packs and the 5.10.239 Android 17 BPF gate all unchanged, panel drivers untouched. The Stage 2 r4 inline setresuid call is removed (SukiSU hooks setresuid through its own dispatcher; keeping both would double-fire it). Manager: SukiSU Nova v3.0.0 (com.sukisu.nova, same signing cert — uninstall the FinaSU manager first; kernel 41150 vs manager 35000 numbering is cosmetic). CI build + VERIFY gates passed; not phone-tested yet. This zip contains the whole chain (Stage 1 SUSFS + Stage 5 packs + SukiSU).</p>
+      <div class="links"><a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases/tag/phoenix-debug-20261210-f2e34ea-s3sukisu" aria-label="Download Phoenix Stage 3 SukiSU debug build, released 10 December 2026">Download debug build</a> <a class="more" href="https://github.com/HIZVOICE/kernel_xiaomi_mt6833-414/releases" aria-label="All Phoenix debug builds on GitHub">All debug builds</a></div>
+      <p class="support">SHA-256 <code>9b4836d1…05f2</code> · Fallback: Stage 5 Fast-charge pack. Phone test pending: Nova manager Working, root grants, SUSFS checks, kprobe dmesg clean.</p>
+    </div>
+
+    <div class="card">
       <div class="status st-work">Debug archive · legacy builds</div>
       <h3>Drive archive — 6.6, 4.19, stock packs &amp; tools</h3>
       <div class="device">camellia / MT6833 · Nov 2026 builds</div>
