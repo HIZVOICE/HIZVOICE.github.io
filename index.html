@@ -466,6 +466,15 @@
     </div>
 
     <div class="card">
+      <div class="status st-work">Debug · not phone-tested yet</div>
+      <h3>AstraCore 7.3 fork — zram fix</h3>
+      <div class="device">Linux 7.3.0-Astra Core · camellia / MT6833 · 12 Dec 2026</div>
+      <p>Fork of ChenXingHai's AstraCore-Kernel (ACK 7.3 + MTK vendor modules, SukiSU Nova built in) with one change: CONFIG_ZRAM=y + CONFIG_ZSMALLOC=y built-in (lz4 default), zram.ko/zsmalloc.ko dropped from the ramdisk manifest (272 → 270 modules). As a late ramdisk module zram missed vendor init's swapon_all, leaving SwapTotal=0 on the 4 GiB camellia — ANRs under memory pressure; manual 2 GiB lz4 zram phone-proved the mechanism (MemAvailable 87 → 943 MiB). CI gates passed (zram built-in in config/System.map, no zram.ko produced, 270 modules verified, DTB built). Asset is Image + dtb + staged modules: boot.img packaging still needs stock boot + vendor inputs for mkboot.sh — do not flash Image alone. Fallback: stock AstraCore / Stage 5.</p>
+      <div class="links"><a class="more" href="https://github.com/HIZVOICE/AstraCore-Kernel/releases/tag/astracore-zramfix-debug-20261212-03e7b16" aria-label="Download AstraCore 7.3 zram-fix debug build, released 12 December 2026">Download debug build</a> <a class="more" href="https://github.com/HIZVOICE/AstraCore-Kernel/releases" aria-label="All AstraCore fork debug builds on GitHub">All debug builds</a></div>
+      <p class="support">SHA-256 <code>7420580d…aef</code> · CI run 48968316886. Not phone-tested yet; boot.img packaging pending stock inputs.</p>
+    </div>
+
+    <div class="card">
       <div class="status st-work">Debug archive · legacy builds</div>
       <h3>Drive archive — 6.6, 4.19, stock packs &amp; tools</h3>
       <div class="device">camellia / MT6833 · Nov 2026 builds</div>
